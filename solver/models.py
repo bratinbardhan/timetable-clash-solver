@@ -2,6 +2,22 @@ from dataclasses import dataclass
 from typing import Tuple
 
 DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+DAY_INDEX = {d: i for i, d in enumerate(DAYS)}
+
+
+def parse_time(hhmm: str) -> int:
+    parts = hhmm.strip().split(":")
+    if len(parts) != 2:
+        raise ValueError(f"Expected HH:MM time, got '{hhmm}'")
+    h, m = int(parts[0]), int(parts[1])
+    if not (0 <= h <= 23 and 0 <= m <= 59):
+        raise ValueError(f"Time out of range: '{hhmm}'")
+    return h * 60 + m
+
+
+def fmt_time(minutes: int) -> str:
+    h, m = divmod(minutes, 60)
+    return f"{h:02d}:{m:02d}" 
 
 
 @dataclass(frozen=True)
