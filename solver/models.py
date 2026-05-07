@@ -48,3 +48,17 @@ class Section:
     @property
     def key(self) -> str:
         return f"{self.course_code}:{self.section_id}"
+
+
+@dataclass
+class Course:
+    code: str
+    title: str
+    credits: float
+    sections: Tuple[Section, ...]
+
+    def get_section(self, sec_id: str):
+        for s in self.sections:
+            if s.section_id == sec_id:
+                return s
+        return None
