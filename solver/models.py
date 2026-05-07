@@ -28,6 +28,8 @@ class TimeSlot:
     room: str = ""
 
     def overlaps(self, other: "TimeSlot") -> bool:
+        if self.day != other.day:
+            return False
         return self.start_min < other.end_min and other.start_min < self.end_min
 
     @property
