@@ -27,6 +27,12 @@ class TimeSlot:
     end_min: int
     room: str = ""
 
+    def __post_init__(self):
+        if self.day not in DAY_INDEX:
+            raise ValueError(f"Unsupported day '{self.day}'")
+        if self.start_min >= self.end_min:
+            raise ValueError(f"Invalid slot range: {self.start_min}..{self.end_min}")
+
     def overlaps(self, other: "TimeSlot") -> bool:
         if self.day != other.day:
             return False
