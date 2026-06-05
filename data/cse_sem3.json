@@ -1,0 +1,122 @@
+{
+  "semester": "CSE Sem 3",
+  "courses": [
+    {
+      "code": "CS301",
+      "title": "Data Structures & Algorithms",
+      "credits": 4,
+      "sections": [
+        {
+          "id": "A",
+          "instructor": "Prof. Sen",
+          "slots": [
+            {"day": "Mon", "start": "09:30", "end": "10:30", "room": "LH-1"},
+            {"day": "Wed", "start": "09:30", "end": "10:30", "room": "LH-1"},
+            {"day": "Fri", "start": "11:00", "end": "12:00", "room": "LH-1"}
+          ]
+        },
+        {
+          "id": "B",
+          "instructor": "Prof. Das",
+          "slots": [
+            {"day": "Tue", "start": "10:30", "end": "11:30", "room": "LH-2"},
+            {"day": "Thu", "start": "10:30", "end": "11:30", "room": "LH-2"},
+            {"day": "Fri", "start": "14:00", "end": "15:00", "room": "LH-2"}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CS302",
+      "title": "Computer Organization",
+      "credits": 3,
+      "sections": [
+        {
+          "id": "A",
+          "instructor": "Prof. Roy",
+          "slots": [
+            {"day": "Mon", "start": "10:30", "end": "11:30", "room": "R-204"},
+            {"day": "Wed", "start": "10:30", "end": "11:30", "room": "R-204"}
+          ]
+        },
+        {
+          "id": "B",
+          "instructor": "Prof. Roy",
+          "slots": [
+            {"day": "Tue", "start": "14:00", "end": "15:00", "room": "R-204"},
+            {"day": "Thu", "start": "14:00", "end": "15:00", "room": "R-204"}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MA301",
+      "title": "Discrete Mathematics",
+      "credits": 4,
+      "sections": [
+        {
+          "id": "A",
+          "instructor": "Dr. Ghosh",
+          "slots": [
+            {"day": "Mon", "start": "11:30", "end": "12:30", "room": "LH-3"},
+            {"day": "Thu", "start": "09:30", "end": "10:30", "room": "LH-3"}
+          ]
+        },
+        {
+          "id": "B",
+          "instructor": "Dr. Ghosh",
+          "slots": [
+            {"day": "Tue", "start": "09:30", "end": "10:30", "room": "LH-3"},
+            {"day": "Fri", "start": "09:30", "end": "10:30", "room": "LH-3"}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CS391",
+      "title": "DSA Lab",
+      "credits": 2,
+      "sections": [
+        {
+          "id": "L1",
+          "kind": "lab",
+          "instructor": "Lab Team",
+          "slots": [
+            {"day": "Mon", "start": "14:00", "end": "16:30", "room": "CSE-Lab2"}
+          ]
+        },
+        {
+          "id": "L2",
+          "kind": "lab",
+          "instructor": "Lab Team",
+          "slots": [
+            {"day": "Wed", "start": "14:00", "end": "16:30", "room": "CSE-Lab2"}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HS301",
+      "title": "Economics for Engineers",
+      "credits": 2,
+      "sections": [
+        {
+          "id": "A",
+          "instructor": "Prof. Bose",
+          "slots": [
+            {"day": "Tue", "start": "11:30", "end": "12:30", "room": "R-108"},
+            {"day": "Thu", "start": "11:30", "end": "12:30", "room": "R-108"}
+          ]
+        },
+        {
+          "id": "B",
+          "instructor": "Prof. Bose",
+          "slots": [
+            {"day": "Wed", "start": "11:30", "end": "12:30", "room": "R-108"},
+            {"day": "Fri", "start": "11:30", "end": "12:30", "room": "R-108"}
+          ]
+        }
+      ]
+    }
+  ]
+}
