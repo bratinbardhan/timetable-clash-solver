@@ -15,7 +15,6 @@ def solve_timetables(courses: List[Course], max_results: int = 200) -> List[Tupl
             return
         course = courses[idx]
         for sec in course.sections:
-            print("trying", sec.key)
             if any(sections_conflict(sec, prev) for prev in chosen):
                 continue
             chosen.append(sec)
