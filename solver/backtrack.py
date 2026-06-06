@@ -3,11 +3,13 @@ from solver.conflicts import sections_conflict
 from solver.models import Course, Section
 
 
-def solve_timetables(courses: List[Course]) -> List[Tuple[Section, ...]]:
+def solve_timetables(courses: List[Course], max_results: int = 200) -> List[Tuple[Section, ...]]:
     solutions: List[Tuple[Section, ...]] = []
     chosen: List[Section] = []
 
     def dfs(idx: int):
+        if len(solutions) >= max_results:
+            return
         if idx == len(courses):
             solutions.append(tuple(chosen))
             return
