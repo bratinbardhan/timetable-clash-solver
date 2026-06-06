@@ -43,9 +43,11 @@ def load_csv_catalog(path: str) -> List[Course]:
     sec_slots = defaultdict(list)
     sec_meta = {}
 
-    with open(path, encoding="utf-8", newline="") as f:
+    with open(path, encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
+            if not row or not (row.get("course_code") or "").strip():
+                continue
             code = row["course_code"].strip().upper()
             sec_id = row["section_id"].strip()
             course_meta[code] = (
