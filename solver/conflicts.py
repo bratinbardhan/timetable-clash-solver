@@ -22,3 +22,14 @@ def build_section_conflict_map(courses: List[Course]) -> Dict[str, Set[str]]:
                 adj[a.key].add(b.key)
                 adj[b.key].add(a.key)
     return adj
+
+
+def course_conflict_summary(courses: List[Course]) -> List[Tuple[str, int, int]]:
+    """Returns (course_code, section_count, total_cross_section_clashes)."""
+    adj = build_section_conflict_map(courses)
+    rows = []
+    for c in courses:
+        clashes = sum(len(adj[s.key]) for s in c.sections)
+        rows.append((c.code, len(c.sections), clashes))
+    rows.sort(key=lambda r: (-r[2], r[0]))
+    return rows
