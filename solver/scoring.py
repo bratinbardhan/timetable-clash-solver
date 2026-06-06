@@ -33,8 +33,15 @@ def score_schedule(schedule: Tuple[Section, ...], weights: ScoreWeights = ScoreW
     for slots in by_day.values():
         if slots[0].start_min < weights.early_cutoff_min:
             score -= weights.early_class_penalty
+        streak = slots[0].duration_min
         for prev, nxt in zip(slots, slots[1:]):
             gap_min = max(0, nxt.start_min - prev.end_min)
+            if gap_min <= 15:
+                streak += nxt.duration_min
+                if streak >= 240:
+                    score -= weights.marathon_penalty
+            else:
+                streak = nxt.duration_min
             if gap_min > 30:
                 score -= (gap_min / 60.0) * weights.idle_gap_penalty_per_hr
 
