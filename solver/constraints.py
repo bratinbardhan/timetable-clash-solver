@@ -46,7 +46,7 @@ def respects_lunch(sec: Section, cfg: Constraints) -> bool:
     if not cfg.keep_lunch_free:
         return True
     for sl in sec.slots:
-        if sl.start_min <= cfg.lunch_end and sl.end_min >= cfg.lunch_start:
+        if sl.start_min < cfg.lunch_end and sl.end_min > cfg.lunch_start:
             return False
     return True
 
