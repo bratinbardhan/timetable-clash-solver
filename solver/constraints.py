@@ -28,3 +28,15 @@ def section_fits_blocked(sec: Section, blocked: Tuple[TimeSlot, ...]) -> bool:
             if slot.overlaps(blk):
                 return False
     return True
+
+
+def respects_daily_limit(chosen: List[Section], candidate: Section, max_daily_minutes: Optional[int]) -> bool:
+    if max_daily_minutes is None:
+        return True
+    totals = {}
+    for sec in (*chosen, candidate):
+        for sl in sec.slots:
+            totals[sl.day] = totals.get(sl.day, 0) + sl.duration_min
+            if totals[sl.day] > max_daily_minutes:
+                return False
+    return True
