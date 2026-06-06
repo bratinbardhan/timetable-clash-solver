@@ -40,3 +40,24 @@ def respects_daily_limit(chosen: List[Section], candidate: Section, max_daily_mi
             if totals[sl.day] > max_daily_minutes:
                 return False
     return True
+
+
+def respects_lunch(sec: Section, cfg: Constraints) -> bool:
+    if not cfg.keep_lunch_free:
+        return True
+    for sl in sec.slots:
+        if sl.start_min <= cfg.lunch_end and sl.end_min >= cfg.lunch_start:
+            return False
+    return True
+
+
+def check_candidate(chosen: List[Section], candidate: Section, cfg: Optional[Constraints]) -> bool:
+    if cfg is None:
+        return True
+    if not section_fits_blocked(candidate, cfg.blocked):
+        return False
+    if not respects_lunch(candidate, cfg):
+        return False
+    if not respects_daily_limit(chosen, candidate, cfg.max_daily_minutes):
+        return False
+    return True
