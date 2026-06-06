@@ -39,3 +39,10 @@ def score_schedule(schedule: Tuple[Section, ...], weights: ScoreWeights = ScoreW
                 score -= (gap_min / 60.0) * weights.idle_gap_penalty_per_hr
 
     return round(score, 2)
+
+
+PROFILES: Dict[str, ScoreWeights] = {
+    "balanced": ScoreWeights(),
+    "compact": ScoreWeights(idle_gap_penalty_per_hr=4.5, early_class_penalty=1.0, free_day_bonus=6.0),
+    "late": ScoreWeights(idle_gap_penalty_per_hr=1.5, early_class_penalty=7.0, early_cutoff_min=10 * 60, free_day_bonus=3.0),
+}
