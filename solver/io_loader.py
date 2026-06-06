@@ -1,4 +1,6 @@
+import csv
 import json
+from collections import defaultdict
 from typing import List
 from solver.models import Course, Section, TimeSlot, parse_time
 
@@ -34,3 +36,47 @@ def load_json_catalog(path: str) -> List[Course]:
             )
         courses.append(Course(code=code, title=title, credits=credits, sections=tuple(secs)))
     return courses
+
+
+def load_csv_catalog(path: str) -> List[Course]:
+    course_meta = {}
+    sec_slots = defaultdict(list)
+    sec_meta = {}
+
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            code = row["course_code"].strip().upper()
+            sec_id = row["section_id"].strip()
+            course_meta[code] = (
+                row.get("title", code).strip(),
+                float(row.get("credits", 3.0)),
+            )
+            sec_meta[(code, sec_id)] = (
+                row.get("instructor", "TBA").strip(),
+                row.get("kind", "lecture").strip().lower(),
+            )
+            sec_slots[(code, sec_id)].append(
+                TimeSlot(
+                    day=row["day"].strip()[:3].title(),
+                    start_min=parse_time(row["start"]),
+                    end_min=parse_time(row["end"]),
+                    room=row.get("room", "").strip(),
+                )
+            )
+
+    courses: List[Course] = []
+    for code, (title, credits) in course_meta.items():
+        secs = []
+        for (c, sid), slots in sec_slots.items():
+            if c == code:
+                inst, kind = sec_meta[(c, sid)]
+                secs.append(Section(code, sid, inst, tuple(slots), kind))
+        courses.append(Course(code, title, credits, tuple(secs)))
+    return courses
+
+
+def load_catalog(path: str) -> List[Course]:
+    if path.lower().endswith(".csv"):
+        return load_csv_catalog(path)
+    return load_json_catalog(path)
