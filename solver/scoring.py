@@ -53,3 +53,22 @@ PROFILES: Dict[str, ScoreWeights] = {
     "compact": ScoreWeights(idle_gap_penalty_per_hr=4.5, early_class_penalty=1.0, free_day_bonus=6.0),
     "late": ScoreWeights(idle_gap_penalty_per_hr=1.5, early_class_penalty=7.0, early_cutoff_min=10 * 60, free_day_bonus=3.0),
 }
+
+
+def explain_score(schedule: Tuple[Section, ...], weights: ScoreWeights = ScoreWeights()) -> Dict[str, float]:
+    by_day = group_slots_by_day(schedule)
+    total_gap_min = 0
+    early_days = 0
+    for slots in by_day.values():
+        if slots[0].start_min < weights.early_cutoff_min:
+            early_days += 1
+        for prev, nxt in zip(slots, slots[1:]):
+            gap = max(0, nxt.start_min - prev.end_min)
+            if gap > 30:
+                total_gap_min += gap
+    return {
+        "score": score_schedule(schedule, weights),
+        "active_days": len(by_day),
+        "early_days": early_days,
+        "idle_gap_hours": round(total_gap_min / 60.0, 2),
+    }
