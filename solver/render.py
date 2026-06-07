@@ -15,6 +15,6 @@ def render_ascii(schedule: Tuple[Section, ...]) -> str:
             continue
         lines.append(f"{day}:")
         for st, en, code, sid, room in items:
-            loc = f" @ {room}" if room else ""
-            lines.append(f"  {fmt_time(st)}-{fmt_time(en)}  {code} ({sid}){loc}")
+            loc = room or "TBA"
+            lines.append(f"  {fmt_time(st)}-{fmt_time(en)}  {code:<8s} sec {sid:<3s}  [{loc}]")
     return "\n".join(lines)
