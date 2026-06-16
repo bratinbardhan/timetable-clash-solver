@@ -59,6 +59,6 @@ def render_html(schedule: Tuple[Section, ...], title: str = "Weekly Timetable") 
     return (
         "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>"
         f"<title>{html.escape(title)}</title>"
-        "<style>body{font-family:system-ui,sans-serif;margin:24px}</style>"
+        "<style>body{margin:0;padding:28px 20px;background:#f9f6f0;color:#242320;font-family:system-ui,sans-serif}h1{margin:0 0 18px;font-size:1.5rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.day{background:#fdfbf7;border:1px solid #e4ddd0;border-radius:10px;padding:12px}.day h2{margin:0 0 10px;font-size:1rem;color:#2c6e49}.slot{background:#fff;border:1px solid #e7e1d5;border-left:3px solid #2c6e49;border-radius:8px;padding:9px;margin-bottom:8px;font-size:.9rem}.slot small{color:#6c675e}@media print{body{background:#fff;padding:10px}.slot,.day{break-inside:avoid}}</style>"
         f"</head><body><h1>{html.escape(title)}</h1><main class='grid'>{''.join(cols)}</main></body></html>"
     )
