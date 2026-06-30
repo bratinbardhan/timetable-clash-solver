@@ -8,7 +8,7 @@ def _fmt_dt(d: date, minutes: int) -> str:
     return f"{d.strftime('%Y%m%d')}T{h:02d}{m:02d}00"
 
 
-def export_ics(schedule: Tuple[Section, ...], week_start: date) -> str:
+def export_ics(schedule: Tuple[Section, ...], week_start: date, weeks: int = 16) -> str:
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -25,6 +25,7 @@ def export_ics(schedule: Tuple[Section, ...], week_start: date) -> str:
                 f"LOCATION:{sl.room or 'TBA'}",
                 f"DTSTART:{_fmt_dt(event_day, sl.start_min)}",
                 f"DTEND:{_fmt_dt(event_day, sl.end_min)}",
+                f"RRULE:FREQ=WEEKLY;COUNT={max(1, weeks)}",
                 "END:VEVENT",
             ])
             uid += 1
