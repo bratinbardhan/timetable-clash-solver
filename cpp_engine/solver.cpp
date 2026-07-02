@@ -75,6 +75,44 @@ int main() {
         }
     }
 
-    std::cout << "LOADED " << num_courses << " " << total_secs << "\n";
+    std::vector<int> order(num_courses);
+    std::iota(order.begin(), order.end(), 0);
+    std::sort(order.begin(), order.end(), [&](int a, int b) {
+        return course_secs[a].size() < course_secs[b].size();
+    });
+
+    std::vector<int> chosen;
+    chosen.reserve(num_courses);
+    int found = 0;
+
+    auto dfs = [&](auto&& self, int depth) -> void {
+        if (found >= max_results) return;
+        if (depth == num_courses) {
+            ++found;
+            for (int i = 0; i < chosen.size(); ++i) {
+                if (i) std::cout << ' ';
+                std::cout << all_sections[chosen[i]].label;
+            }
+            std::cout << '\n';
+            return;
+        }
+        int c = order[depth];
+        for (int sid : course_secs[c]) {
+            bool ok = true;
+            for (int prev : chosen) {
+                if (clash[sid][prev]) {
+                    ok = false;
+                    break;
+                }
+            }
+            if (!ok) continue;
+            chosen.push_back(sid);
+            self(self, depth + 1);
+            chosen.pop_back();
+        }
+    };
+
+    dfs(dfs, 0);
+    std::cout << "COUNT " << found << "\n";
     return 0;
 }
