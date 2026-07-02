@@ -1,9 +1,11 @@
 import argparse
+from datetime import date
+from solver.ics_export import export_ics
 from solver.backtrack import solve_timetables
 from solver.conflicts import course_conflict_summary, find_impossible_pairs
 from solver.constraints import Constraints, parse_blocked_spec
 from solver.io_loader import load_catalog
-from solver.render import render_ascii
+from solver.render import render_ascii, render_html, render_markdown
 from solver.scoring import PROFILES, explain_score
 
 
@@ -16,6 +18,9 @@ def main():
     ap.add_argument("--keep-lunch", action="store_true", help="Keep 13:00-14:00 free")
     ap.add_argument("--max-hours", type=float, default=None, help="Max class hours per day")
     ap.add_argument("--conflicts", action="store_true", help="Print conflict graph summary")
+    ap.add_argument("--export-html", default=None)
+    ap.add_argument("--export-md", default=None)
+    ap.add_argument("--export-ics", default=None)
     args = ap.parse_args()
 
     courses = load_catalog(args.catalog)
@@ -43,6 +48,21 @@ def main():
         print(f"=== Option #{idx} | Score {score} | Days: {info['active_days']} | Gaps: {info['idle_gap_hours']}h ===")
         print(render_ascii(sched))
         print()
+
+
+    best = ranked[0][1]
+    if args.export_html:
+        with open(args.export_html, "w", encoding="utf-8") as f:
+            f.write(render_html(best))
+        print(f"Wrote HTML timetable to {args.export_html}")
+    if args.export_md:
+        with open(args.export_md, "w", encoding="utf-8") as f:
+            f.write(render_markdown(best))
+        print(f"Wrote Markdown timetable to {args.export_md}")
+    if args.export_ics:
+        with open(args.export_ics, "w", encoding="utf-8") as f:
+            f.write(export_ics(best, date(2026, 8, 3)))
+        print(f"Wrote ICS calendar to {args.export_ics}")
 
 
 if __name__ == "__main__":
