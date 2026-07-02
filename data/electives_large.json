@@ -1,0 +1,33 @@
+{
+  "semester": "CSE Sem 5",
+  "courses": [
+    {"code": "CS501", "title": "Operating Systems", "credits": 4, "sections": [
+      {"id": "A", "instructor": "Prof. Sen", "slots": [{"day": "Mon", "start": "09:00", "end": "10:00", "room": "LH-1"}, {"day": "Wed", "start": "09:00", "end": "10:00", "room": "LH-1"}]},
+      {"id": "B", "instructor": "Prof. Mitra", "slots": [{"day": "Tue", "start": "10:00", "end": "11:00", "room": "LH-2"}, {"day": "Thu", "start": "10:00", "end": "11:00", "room": "LH-2"}]}
+    ]},
+    {"code": "CS502", "title": "DBMS", "credits": 4, "sections": [
+      {"id": "A", "instructor": "Dr. Ray", "slots": [{"day": "Mon", "start": "10:00", "end": "11:00", "room": "R-201"}, {"day": "Thu", "start": "11:00", "end": "12:00", "room": "R-201"}]},
+      {"id": "B", "instructor": "Dr. Ray", "slots": [{"day": "Wed", "start": "11:00", "end": "12:00", "room": "R-201"}, {"day": "Fri", "start": "10:00", "end": "11:00", "room": "R-201"}]}
+    ]},
+    {"code": "CS503", "title": "Computer Networks", "credits": 3, "sections": [
+      {"id": "A", "instructor": "Prof. Paul", "slots": [{"day": "Tue", "start": "09:00", "end": "10:00", "room": "R-302"}, {"day": "Fri", "start": "09:00", "end": "10:00", "room": "R-302"}]},
+      {"id": "B", "instructor": "Prof. Paul", "slots": [{"day": "Mon", "start": "11:00", "end": "12:00", "room": "R-302"}, {"day": "Wed", "start": "14:00", "end": "15:00", "room": "R-302"}]}
+    ]},
+    {"code": "CS504", "title": "Compiler Design", "credits": 3, "sections": [
+      {"id": "A", "instructor": "Dr. Dutta", "slots": [{"day": "Tue", "start": "11:00", "end": "12:00", "room": "LH-3"}, {"day": "Thu", "start": "14:00", "end": "15:00", "room": "LH-3"}]},
+      {"id": "B", "instructor": "Dr. Dutta", "slots": [{"day": "Mon", "start": "14:00", "end": "15:00", "room": "LH-3"}, {"day": "Fri", "start": "11:00", "end": "12:00", "room": "LH-3"}]}
+    ]},
+    {"code": "CS591", "title": "OS & DBMS Lab", "credits": 2, "sections": [
+      {"id": "L1", "kind": "lab", "instructor": "Lab Staff", "slots": [{"day": "Mon", "start": "14:30", "end": "17:00", "room": "Lab-1"}]},
+      {"id": "L2", "kind": "lab", "instructor": "Lab Staff", "slots": [{"day": "Thu", "start": "14:30", "end": "17:00", "room": "Lab-1"}]}
+    ]},
+    {"code": "PE501", "title": "Distributed Systems Elective", "credits": 3, "sections": [
+      {"id": "A", "instructor": "Dr. Bose", "slots": [{"day": "Wed", "start": "10:00", "end": "11:00", "room": "R-404"}, {"day": "Fri", "start": "14:00", "end": "15:00", "room": "R-404"}]},
+      {"id": "B", "instructor": "Dr. Bose", "slots": [{"day": "Tue", "start": "14:00", "end": "15:00", "room": "R-404"}, {"day": "Thu", "start": "09:00", "end": "10:00", "room": "R-404"}]}
+    ]},
+    {"code": "OE502", "title": "Technical Writing", "credits": 2, "sections": [
+      {"id": "A", "instructor": "Prof. Guha", "slots": [{"day": "Tue", "start": "15:00", "end": "16:30", "room": "R-105"}]},
+      {"id": "B", "instructor": "Prof. Guha", "slots": [{"day": "Wed", "start": "15:00", "end": "16:30", "room": "R-105"}]}
+    ]}
+  ]
+}
