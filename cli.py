@@ -39,7 +39,12 @@ def main():
     )
     ranked = solve_timetables(courses, constraints=cfg, profile=args.profile)
     if not ranked:
-        print("No clash-free timetable found.")
+        print("No clash-free timetable found under current constraints.")
+        bad = find_impossible_pairs(courses)
+        if bad:
+            print("Hard clashing course pairs:", ", ".join(f"{a} vs {b}" for a, b in bad))
+        else:
+            print("Hint: try relaxing --block, --keep-lunch, or --max-hours.")
         return
 
     print(f"Found {len(ranked)} valid schedule(s). Showing top {min(args.top, len(ranked))}:\n")
