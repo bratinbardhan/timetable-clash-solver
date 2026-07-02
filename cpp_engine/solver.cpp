@@ -64,7 +64,7 @@ int main() {
         }
     }
 
-    int total_secs = all_sections.size();
+    int total_secs = static_cast<int>(all_sections.size());
     std::vector<std::vector<char>> clash(total_secs, std::vector<char>(total_secs, 0));
     for (int i = 0; i < total_secs; ++i) {
         for (int j = i + 1; j < total_secs; ++j) {
@@ -89,7 +89,7 @@ int main() {
         if (found >= max_results) return;
         if (depth == num_courses) {
             ++found;
-            for (int i = 0; i < chosen.size(); ++i) {
+            for (size_t i = 0; i < chosen.size(); ++i) {
                 if (i) std::cout << ' ';
                 std::cout << all_sections[chosen[i]].label;
             }
