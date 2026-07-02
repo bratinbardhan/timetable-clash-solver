@@ -1,0 +1,7 @@
+course_code,title,credits,section_id,instructor,kind,day,start,end,room
+CS301,Data Structures & Algorithms,4,A,Prof. Sen,lecture,Mon,09:30,10:30,LH-1
+CS301,Data Structures & Algorithms,4,A,Prof. Sen,lecture,Wed,09:30,10:30,LH-1
+CS301,Data Structures & Algorithms,4,B,Prof. Das,lecture,Tue,10:30,11:30,LH-2
+CS302,Computer Organization,3,A,Prof. Roy,lecture,Mon,10:30,11:30,R-204
+CS302,Computer Organization,3,B,Prof. Roy,lecture,Tue,14:00,15:00,R-204
+CS391,DSA Lab,2,L1,Lab Team,lab,Wed,14:00,16:30,CSE-Lab2
