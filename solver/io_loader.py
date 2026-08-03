@@ -58,14 +58,14 @@ def load_csv_catalog(path: str) -> List[Course]:
                 row.get("instructor", "TBA").strip(),
                 row.get("kind", "lecture").strip().lower(),
             )
-            sec_slots[(code, sec_id)].append(
-                TimeSlot(
-                    day=row["day"].strip()[:3].title(),
-                    start_min=parse_time(row["start"]),
-                    end_min=parse_time(row["end"]),
-                    room=row.get("room", "").strip(),
-                )
+            slot = TimeSlot(
+                day=row["day"].strip()[:3].title(),
+                start_min=parse_time(row["start"]),
+                end_min=parse_time(row["end"]),
+                room=row.get("room", "").strip(),
             )
+            if slot not in sec_slots[(code, sec_id)]:
+                sec_slots[(code, sec_id)].append(slot)
 
     courses: List[Course] = []
     for code, (title, credits) in course_meta.items():
