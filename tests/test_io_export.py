@@ -18,5 +18,20 @@ class IoExportTests(unittest.TestCase):
         self.assertIn("RRULE:FREQ=WEEKLY;COUNT=12", ics)
 
 
+    def test_duplicate_csv_rows_are_deduped(self):
+        import tempfile
+        fd, p = tempfile.mkstemp(suffix=".csv")
+        os.close(fd)
+        try:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write("course_code,title,credits,section_id,instructor,kind,day,start,end,room\n")
+                f.write("CS101,Intro,3,A,Prof,lecture,Mon,09:00,10:00,R1\n")
+                f.write("CS101,Intro,3,A,Prof,lecture,Mon,09:00,10:00,R1\n")
+            courses = load_catalog(p)
+            self.assertEqual(len(courses[0].sections[0].slots), 1)
+        finally:
+            os.remove(p)
+
+
 if __name__ == "__main__":
     unittest.main()
